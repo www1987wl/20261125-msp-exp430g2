@@ -5,9 +5,15 @@
 
 static volatile uint16_t adc_completed;
 
-/* Stable breakpoint for the host after a full batch and an LED transition. */
+/* Distinct breakpoint addresses for the two LED states. */
 __attribute__((noipa))
-static void adc_batch_complete(void)
+static void adc_led_on(void)
+{
+    __no_operation();
+}
+
+__attribute__((noipa))
+static void adc_led_off(void)
 {
     __no_operation();
 }
@@ -43,7 +49,11 @@ int main(void)
         }
 
         P1OUT ^= BIT6;
-        adc_batch_complete();
+        if (P1OUT & BIT6) {
+            adc_led_on();
+        } else {
+            adc_led_off();
+        }
         __delay_cycles(500000);
     }
 }

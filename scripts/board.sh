@@ -65,9 +65,9 @@ fi
 printf '\020\000' > "$scratch/count.bin"
 printf '\100' > "$scratch/on.bin"
 printf '\000' > "$scratch/off.bin"
-debug "verify $image" "sym import $image" reset "setbreak adc_batch_complete" \
+debug "verify $image" "sym import $image" reset "setbreak adc_led_on 0" \
     run "save_raw adc_completed 2 $scratch/count-1.bin" "save_raw 0x21 1 $scratch/led-1.bin" \
-    run "save_raw adc_completed 2 $scratch/count-2.bin" "save_raw 0x21 1 $scratch/led-2.bin" \
+    "setbreak adc_led_off 0" run "save_raw adc_completed 2 $scratch/count-2.bin" "save_raw 0x21 1 $scratch/led-2.bin" \
     "delbreak" reset | tee "$scratch/check.log"
 grep -q '^Verifying ' "$scratch/check.log"
 for batch in 1 2; do

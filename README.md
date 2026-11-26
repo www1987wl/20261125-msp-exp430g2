@@ -54,9 +54,14 @@ board's reset button to repeat the LED check in standalone operation.
 - Ubuntu 26.04.1 LTS x86-64. The cross-build passed with warnings treated
   as errors. A clean tool download and rebuild produced byte-identical HEX.
   All record checksums and the reset vector passed validation. MSPDebug
-  loaded and verified the 186-byte image in its simulator.
-- USB enumeration identified TI probe `0451:f432`. Hardware programming
-  and ADC verification are pending read/write access to the probe.
+  loaded and verified the 204-byte image in its simulator.
+- Real hardware confirmed TI probe 0451:f432 and MSP430G2553 target ID
+  0x2553 over Spy-Bi-Wire. All 204 firmware bytes were programmed and
+  read back successfully.
+- Two independent checks from reset each hit the two ADC batch
+  breakpoints. Both batches completed 16 conversions, and P1.6 read
+  high after the first batch and low after the second. The probe
+  released the target to run the firmware on disconnect.
 
 ## References
 
